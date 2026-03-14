@@ -155,8 +155,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className={`${poppins.variable} ${playfair.variable}`}>
-        {children}
+      <body className={`${poppins.variable} ${playfair.variable} overflow-x-hidden w-full`}>
+        <div className="relative w-full overflow-x-hidden">
+          {children}
+        </div>
         <Script
           id="local-business-schema"
           type="application/ld+json"

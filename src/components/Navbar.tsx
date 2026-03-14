@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -113,47 +113,58 @@ const Navbar = () => {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            className="absolute top-0 left-0 w-full h-dvh bg-white dark:bg-zinc-950 flex flex-col pt-24 px-6 pb-8 lg:hidden z-10 overflow-y-auto"
-            initial={{ opacity: 0, clipPath: "circle(0px at calc(100% - 24px) 36px)" }}
-            animate={{ opacity: 1, clipPath: "circle(150% at calc(100% - 24px) 36px)" }}
-            exit={{ opacity: 0, clipPath: "circle(0px at calc(100% - 24px) 36px)" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[60] w-full h-dvh bg-white/98 backdrop-blur-xl flex flex-col px-6 py-6 lg:hidden overflow-y-auto"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
           >
-            <div className="flex flex-col gap-6 flex-1 mt-4">
+            {/* Header with Logo and Close Button */}
+            <div className="flex items-center justify-between w-full mb-8 shrink-0">
+               <Link href="/" className="font-playfair text-2xl font-bold flex items-center gap-1" onClick={() => setMobileMenuOpen(false)}>
+                 <span className="text-primary">Tooth</span>
+                 <span className="text-accent">luxe</span>
+               </Link>
+               <button
+                 onClick={() => setMobileMenuOpen(false)}
+                 className="p-2.5 rounded-full bg-black/5 text-foreground hover:bg-black/10 transition-colors"
+                 aria-label="Close menu"
+               >
+                 <X size={24} strokeWidth={2} />
+               </button>
+            </div>
+
+            <div className="flex flex-col gap-6 flex-1 items-center justify-center">
               {navLinks.map((link, i) => (
                 <motion.a
                   key={link.name}
                   href={link.href}
-                  className="text-foreground text-[2rem] sm:text-4xl font-playfair flex items-center justify-between border-b border-surface/40 pb-4 group"
+                  className="text-foreground text-3xl font-playfair font-medium hover:text-accent transition-colors text-center"
                   onClick={() => setMobileMenuOpen(false)}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.1, duration: 0.5, ease: "easeOut" }}
+                  transition={{ delay: 0.1 + i * 0.1, duration: 0.4, ease: "easeOut" }}
                 >
-                  <span className="font-medium tracking-wide">{link.name}</span>
-                  <div className="bg-surface/50 w-10 h-10 rounded-full flex items-center justify-center text-muted-foreground group-active:bg-accent group-active:text-white transition-colors duration-300">
-                    <ArrowRight size={20} />
-                  </div>
+                  {link.name}
                 </motion.a>
               ))}
             </div>
 
             <motion.div
-              className="mt-8 pt-6 flex flex-col gap-6 shrink-0"
+              className="mt-8 flex flex-col items-center gap-6 shrink-0"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
+              transition={{ delay: 0.4, duration: 0.4 }}
             >
-              <a href="#appointment" onClick={() => setMobileMenuOpen(false)}>
-                <Button className="w-full h-14 rounded-full font-medium text-lg bg-accent text-white hover:bg-accent/90 shadow-[0_8px_30px_rgb(200,169,106,0.3)] transition-all duration-300 border-none">
+              <a href="#appointment" onClick={() => setMobileMenuOpen(false)} className="w-full max-w-xs">
+                <Button className="w-full h-14 rounded-full font-medium text-lg bg-accent text-white hover:bg-accent/90 shadow-lg hover:shadow-xl transition-all border-none transform hover:-translate-y-1">
                   Book Consultation
                 </Button>
               </a>
 
-              <div className="flex justify-center items-center gap-4 text-sm font-medium text-muted-foreground">
-                <a href="mailto:hello@toothluxe.com" className="hover:text-accent transition-colors">hello@toothluxe.com</a>
-                <span className="w-1.5 h-1.5 rounded-full bg-surface"></span>
+              <div className="flex flex-col items-center gap-3 text-sm font-medium text-muted-foreground">
                 <a href="tel:+911234567890" className="hover:text-accent transition-colors">+91 123 456 7890</a>
+                <a href="mailto:hello@toothluxe.com" className="hover:text-accent transition-colors">hello@toothluxe.com</a>
               </div>
             </motion.div>
           </motion.div>
